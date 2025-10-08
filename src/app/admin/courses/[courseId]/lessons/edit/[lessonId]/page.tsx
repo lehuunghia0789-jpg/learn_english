@@ -3,8 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { getLessonById, updateLesson, getCourseById } from '../../../../../../lib/firestoreService';
-import { useAuth } from '../../../../../../components/AuthContext';
+import { getLessonById, updateLesson, getCourseById } from '@/lib/firestoreService';
+import { useAuth } from '@/components/AuthContext';
 import Link from 'next/link';
 
 interface EditLessonPageProps {

@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MultipleChoiceQuestion } from '../lib/firestoreService';
+import { MultipleChoiceQuestion } from '@/lib/firestoreService';
 
 interface MultipleChoiceQuestionProps {
   question: MultipleChoiceQuestion;

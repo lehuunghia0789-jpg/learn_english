@@ -3,8 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { addCourse } from '../../../lib/firestoreService';
-import { useAuth } from '../../../components/AuthContext';
+import { addCourse } from '@/lib/firestoreService';
+import { useAuth } from '@/components/AuthContext';
 import Link from 'next/link';
 
 export default function AddCoursePage() {

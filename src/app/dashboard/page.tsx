@@ -2,8 +2,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useAuth } from '../../components/AuthContext';
-import { getCompletedLessons, getCourseById, getLessonById, UserProgress } from '../../lib/firestoreService';
+import { useAuth } from '@/components/AuthContext';
+import { getCompletedLessons, getCourseById, getLessonById, UserProgress } from '@/lib/firestoreService';
 import Link from 'next/link';
 
 export default function DashboardPage() {
@@ -70,7 +70,7 @@ export default function DashboardPage() {
                 <li key={detailKey} className="border-b pb-4 last:border-b-0">
                   <Link href={`/courses/${item.courseId}/lessons/${item.lessonId}`} className="block hover:bg-gray-50 p-3 rounded-md transition-colors">
                     <p className="text-lg font-semibold text-blue-700">{lesson?.title || 'Loading Lesson...'} <span className="text-sm text-gray-500">({course?.name || 'Loading Course...'})</span></p>
-                    <p className="text-gray-600 text-sm">Completed on: {item.completedAt.toDate().toLocaleDateString()}</p>
+                    <p className="text-gray-600 text-sm">Completed on: {item.completedAt.toLocaleDateString()}</p>
                     {item.score !== undefined && item.score !== null && (
                       <p className="text-gray-600 text-sm">Score: {item.score} / Total Questions (needs to be fetched)</p> // TODO: Fetch total questions for accurate score
                     )}

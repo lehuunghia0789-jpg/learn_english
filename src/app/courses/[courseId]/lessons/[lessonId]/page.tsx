@@ -1,23 +1,38 @@
 // src/app/courses/[courseId]/lessons/[lessonId]/page.tsx
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { getLessonById, getQuestionsByLessonId, getVocabularyByLessonId, MultipleChoiceQuestion, FillInTheBlankQuestion, VocabularyWord, markLessonComplete, isLessonCompleted } from '../../../../lib/firestoreService';
-import MultipleChoiceQuestionComponent from '../../../../components/MultipleChoiceQuestion';
-import FillInTheBlankQuestionComponent from '../../../../components/FillInTheBlankQuestion';
-import { useAuth } from '../../../../components/AuthContext'; // Assuming you have an AuthContext for user data
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { auth } from "@/lib/firebase";
+import {
+  getLessonById,
+  getQuestionsByLessonId,
+  getVocabularyByLessonId,
+  MultipleChoiceQuestion,
+  FillInTheBlankQuestion,
+  VocabularyWord,
+  markLessonComplete,
+  isLessonCompleted,
+} from "@/lib/firestoreService";
+import MultipleChoiceQuestionComponent from "@/components/MultipleChoiceQuestion";
+import FillInTheBlankQuestionComponent from "@/components/FillInTheBlankQuestion";
+import { useAuth } from "@/components/AuthContext"; // Assuming you have an AuthContext for user data
 
 interface LessonDetailsPageProps {
   params: { courseId: string; lessonId: string };
 }
 
-export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
-  const { courseId, lessonId } = params;
+export default function LessonPage() {
+  const params = useParams();
+  const courseId = params.courseId as string;
+  const lessonId = params.lessonId as string;
   const { user } = useAuth(); // Get user from AuthContext
 
   const [lesson, setLesson] = useState<any>(null);
-  const [questions, setQuestions] = useState<(MultipleChoiceQuestion | FillInTheBlankQuestion)[]>([]);
+  const [questions, setQuestions] = useState<
+    (MultipleChoiceQuestion | FillInTheBlankQuestion)[]
+  >([]);
   const [vocabulary, setVocabulary] = useState<VocabularyWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [score, setScore] = useState(0);
@@ -34,7 +49,10 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
       const fetchedQuestions = await getQuestionsByLessonId(courseId, lessonId);
       setQuestions(fetchedQuestions);
 
-      const fetchedVocabulary = await getVocabularyByLessonId(courseId, lessonId);
+      const fetchedVocabulary = await getVocabularyByLessonId(
+        courseId,
+        lessonId
+      );
       setVocabulary(fetchedVocabulary);
 
       if (user?.uid) {
@@ -64,7 +82,7 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
     if (user?.uid) {
       await markLessonComplete(user.uid, courseId, lessonId, score);
       setLessonAlreadyCompleted(true);
-      alert('Lesson marked as complete!');
+      alert("Lesson marked as complete!");
     }
   };
 
@@ -100,7 +118,9 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
 
   return (
     <div className="container mx-auto p-4 bg-white shadow-lg rounded-lg my-8">
-      <h1 className="text-4xl font-bold mb-6 text-center text-gray-800">{lesson.title}</h1>
+      <h1 className="text-4xl font-bold mb-6 text-center text-gray-800">
+        {lesson.title}
+      </h1>
 
       {lesson.imageUrl && (
         <div className="mb-6 flex justify-center">
@@ -127,12 +147,18 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
 
       {vocabulary.length > 0 && (
         <div className="mt-10 p-6 bg-purple-50 rounded-lg border border-purple-200 mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-purple-800">Vocabulary</h2>
+          <h2 className="text-2xl font-bold mb-4 text-purple-800">
+            Vocabulary
+          </h2>
           <ul className="list-disc list-inside space-y-2">
             {vocabulary.map((vocabWord) => (
               <li key={vocabWord.id} className="text-gray-700">
-                <span className="font-semibold">{vocabWord.word}</span> ({vocabWord.phonetic}) - {vocabWord.partOfSpeech}: {vocabWord.definition} <br />
-                <span className="text-sm italic">Example: {vocabWord.exampleSentence}</span>
+                <span className="font-semibold">{vocabWord.word}</span> (
+                {vocabWord.phonetic}) - {vocabWord.partOfSpeech}:{" "}
+                {vocabWord.definition} <br />
+                <span className="text-sm italic">
+                  Example: {vocabWord.exampleSentence}
+                </span>
                 {vocabWord.audioUrl && (
                   <audio controls className="inline-block ml-2 w-48">
                     <source src={vocabWord.audioUrl} type="audio/mpeg" />
@@ -147,13 +173,16 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
 
       {questions.length > 0 && (
         <div className="mt-10 p-6 bg-blue-50 rounded-lg border border-blue-200">
-          <h2 className="text-2xl font-bold mb-6 text-blue-800">Practice Questions</h2>
+          <h2 className="text-2xl font-bold mb-6 text-blue-800">
+            Practice Questions
+          </h2>
           <div className="mb-4 text-lg font-medium text-gray-700">
-            Score: {score} / {questions.length} (Attempted: {questionsAttempted})
+            Score: {score} / {questions.length} (Attempted: {questionsAttempted}
+            )
           </div>
           {questions.map((question, index) => (
             <div key={question.id} className="mb-8">
-              {question.type === 'multiple-choice' ? (
+              {question.type === "multiple-choice" ? (
                 <MultipleChoiceQuestionComponent
                   question={question as MultipleChoiceQuestion}
                   onAnswer={handleAnswer}
@@ -179,14 +208,19 @@ export default function LessonDetailsPage({ params }: LessonDetailsPageProps) {
           )}
           {lessonAlreadyCompleted && (
             <div className="mt-8 text-center">
-              <p className="text-green-600 font-semibold text-lg">Lesson already completed!</p>
+              <p className="text-green-600 font-semibold text-lg">
+                Lesson already completed!
+              </p>
             </div>
           )}
         </div>
       )}
 
       <div className="mt-10 p-6 bg-gray-50 rounded-lg border border-gray-200 text-center">
-        <Link href={`/courses/${courseId}`} className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-300 text-lg font-semibold">
+        <Link
+          href={`/courses/${courseId}`}
+          className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-300 text-lg font-semibold"
+        >
           Back to Course: {lesson.title}
         </Link>
       </div>

@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { getLessonById, updateLesson, deleteLesson } from '../../../../../lib/firestoreService';
+import { getLessonById, updateLesson, deleteLesson } from '@/lib/firestoreService';
 
 interface Lesson {
   id: string;

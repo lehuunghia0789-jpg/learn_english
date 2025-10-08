@@ -3,9 +3,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getCourses, deleteCourse } from '../../../lib/firestoreService';
-import { Course } from '../../../lib/firestoreService'; // Assuming Course interface is exported
-import { useAuth } from '../../../components/AuthContext';
+import { getCourses, deleteCourse } from '@/lib/firestoreService';
+import { Course } from '@/lib/firestoreService'; // Assuming Course interface is exported
+import { useAuth } from '@/components/AuthContext';
 import { useRouter } from 'next/navigation';
 
 export default function AdminCoursesPage() {

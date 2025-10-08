@@ -7,8 +7,8 @@ import {
   addQuestion,
   getCourseById,
   getLessonById,
-} from '../../../../../../../lib/firestoreService';
-import { useAuth } from '../../../../../../../components/AuthContext';
+} from '@/lib/firestoreService';
+import { useAuth } from '@/components/AuthContext';
 import Link from 'next/link';
 
 interface AddQuestionPageProps {

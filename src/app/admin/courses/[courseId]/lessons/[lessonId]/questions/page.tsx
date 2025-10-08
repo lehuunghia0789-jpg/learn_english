@@ -10,8 +10,8 @@ import {
   deleteQuestion,
   MultipleChoiceQuestion,
   FillInTheBlankQuestion,
-} from '../../../../../../lib/firestoreService';
-import { useAuth } from '../../../../../../components/AuthContext';
+} from '@/lib/firestoreService';
+import { useAuth } from '@/components/AuthContext';
 import { useRouter } from 'next/navigation';
 
 interface AdminQuestionsPageProps {

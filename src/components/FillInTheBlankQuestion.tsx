@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FillInTheBlankQuestion } from '../lib/firestoreService';
+import { FillInTheBlankQuestion } from '@/lib/firestoreService';
 
 interface FillInTheBlankQuestionProps {
   question: FillInTheBlankQuestion;

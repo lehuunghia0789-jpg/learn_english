@@ -1,6 +1,6 @@
 // src/app/courses/page.tsx
 import Link from 'next/link';
-import { getCourses } from '../../lib/firestoreService';
+import { getCourses } from '@/lib/firestoreService';
 
 interface Course {
   id: string;

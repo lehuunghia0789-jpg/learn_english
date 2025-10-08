@@ -13,7 +13,7 @@ import {
   deleteDoc,
 } from 'firebase/firestore';
 
-interface Course {
+export interface Course {
   id: string;
   name: string;
   description: string;
@@ -256,7 +256,15 @@ export const getCompletedLessons = async (userId: string): Promise<UserProgress[
   const progressSnapshot = await getDocs(progressCollection);
   const completedLessons: UserProgress[] = [];
   progressSnapshot.forEach((doc) => {
-    completedLessons.push({ id: doc.id, ...doc.data() } as UserProgress);
+    const data = doc.data();
+    completedLessons.push({
+      id: doc.id,
+      userId: data.userId || userId,
+      courseId: data.courseId || '',
+      lessonId: data.lessonId || '',
+      completedAt: data.completedAt instanceof Date ? data.completedAt : new Date(data.completedAt?.toDate?.() || data.completedAt),
+      score: data.score
+    } as UserProgress);
   });
   return completedLessons;
 };

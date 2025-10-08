@@ -1,6 +1,6 @@
 // src/app/courses/[courseId]/page.tsx
 import Link from 'next/link';
-import { getCourseById, getLessonsByCourseId } from '../../../lib/firestoreService';
+import { getCourseById, getLessonsByCourseId } from '@/lib/firestoreService';
 
 interface CourseDetailsPageProps {
   params: { courseId: string };
